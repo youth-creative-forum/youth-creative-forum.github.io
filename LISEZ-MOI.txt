@@ -1,0 +1,11 @@
+YOUTH CREATIVE FORUM 2027 - dossier a mettre en ligne
+
+index.html            le site (une seule page)
+apercu-partage.jpg    image affichee quand on partage le lien (Facebook, WhatsApp)
+favicon.png           icone de l onglet
+ycf-2027.pdf          le site en PDF (lien : /ycf-2027.pdf)
+statuts/              8 images pour les statuts WhatsApp
+netlify.toml          reglages Netlify
+
+Si le nom du site Netlify n est pas youth-creative-forum, remplacer
+https://youth-creative-forum.netlify.app dans index.html (lignes og:image et og:url).
