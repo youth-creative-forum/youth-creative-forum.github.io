@@ -49,10 +49,32 @@ h2 em{font-size:.9em;color:var(--ink-2)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* Barre d'annonce */
-.bar{background:var(--navy-2);color:var(--cream);border-bottom:2px solid var(--red)}
+.bar{background:#d4202c;color:#fff;display:block}
+.bar:hover{background:#b8161f}
 .bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:52px;padding-top:8px;padding-bottom:8px}
 .bar b{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.02em}
-.bar span{font-size:14px;color:rgba(250,248,242,.78)}
+.bar span{font-size:14px;color:#fff;font-weight:600}
+.bar span u{text-underline-offset:3px}
+/* BANDEROLE URGENCE ENTREPRISES */
+.urg{background:#d4202c;color:#fff;overflow:hidden}
+.urg .tick{background:#0b0d30;color:#fff;border-bottom:3px solid #fff;white-space:nowrap;overflow:hidden}
+.urg .tick p{display:inline-block;padding:12px 0;font-family:var(--display);font-size:20px;letter-spacing:.04em;animation:defile 22s linear infinite}
+.urg .tick p span{margin:0 18px;color:#ff5a63}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.urg .wrap{padding-top:56px;padding-bottom:60px;text-align:center}
+.urg .kick{display:inline-block;background:#fff;color:#d4202c;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.18em;padding:8px 14px;margin:0 0 22px}
+.urg h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:1.12;letter-spacing:.01em;margin:0 0 20px;color:#fff}
+.urg h2 em{font-family:var(--display);font-size:1em;letter-spacing:.01em;text-transform:uppercase;font-style:normal;background:#fff;color:#d4202c;padding:0 .18em}
+.urg .sub{font-size:clamp(17px,2.2vw,22px);line-height:1.45;max-width:720px;margin:0 auto 30px;color:#fff}
+.urg .sub b{font-weight:700}
+.urg .reste{display:flex;justify-content:center;gap:12px;margin:0 0 34px;flex-wrap:wrap}
+.urg .reste div{min-width:96px;padding:14px 10px;border:2px solid #fff;background:rgba(0,0,0,.14)}
+.urg .reste b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(46px,8vw,72px);line-height:1;font-variant-numeric:tabular-nums}
+.urg .reste small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.urg .btn{background:#fff;border-color:#fff;color:#d4202c;font-weight:700;min-height:66px;padding:0 36px;font-size:18px}
+.urg .btn:hover{background:#0b0d30;border-color:#0b0d30;color:#fff}
+.urg .fine{margin:18px 0 0;font-size:14px;color:rgba(255,255,255,.88)}
+.urg.fini .reste,.urg.fini .tick{display:none}
 
 /* Navigation */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(250,248,242,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
@@ -229,7 +251,10 @@ footer .bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wra
   .cal li::before{top:3px}
   .pass{padding:26px 20px}
   .pass h3{font-size:34px}
-  .bar span{display:none}
+  .bar b{display:none}
+  .bar span{font-size:14px}
+  .urg .reste div{min-width:76px}
+  .urg .btn{width:100%}
   .formbox{padding:24px 20px}
 }
 
@@ -283,7 +308,7 @@ footer .bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wra
 .sec.black .mono.red,.sec.black .card .k{color:#f0a445}
 .sec.black .card{background:#10133d;border-color:var(--line-d)}
 .sec.black .card p,.sec.black .sites span{color:rgba(250,248,242,.74)}
-.stats-band,footer,.bar{background:var(--black)}
+.stats-band,footer{background:var(--black)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
 .steps li{counter-increment:s;background:var(--cream);border:1px solid var(--line);padding:22px 20px 24px;position:relative}
 .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;right:16px;top:12px;font-family:var(--display);font-size:40px;color:rgba(220,138,44,.3)}
@@ -306,6 +331,7 @@ footer .bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wra
   .steps{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
+  .urg .tick p{animation:none}
   .sun{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
 }
@@ -318,12 +344,12 @@ html,body{overflow-x:clip}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 
-<div class="bar">
+<a class="bar" href="#offres">
   <div class="wrap">
     <b>RENDEZ-VOUS LE 9 JANVIER 2027.</b>
-    <span>Entreprises : publiez vos offres avant le 18 décembre 2026.</span>
+    <span>Entreprises : publiez vos offres avant le 18 décembre, <u>il reste <span id="bar-j">quelques</span> jours</u> →</span>
   </div>
-</div>
+</a>
 
 <nav class="nav" id="nav">
   <div class="wrap">
@@ -372,6 +398,28 @@ html,body{overflow-x:clip}
     <div><b>250</b><span>Exposants</span></div>
     <div><b>100</b><span>Entreprises qui recrutent</span></div>
     <div><b>1 000</b><span>Rendez-vous de Job Dating</span></div>
+  </div>
+</section>
+
+<!-- BANDEROLE URGENCE : OFFRES DES ENTREPRISES -->
+<section class="urg" id="offres">
+  <div class="tick" aria-hidden="true"><p>OFFRES AVANT LE 18 DÉCEMBRE<span>●</span>PAS D'OFFRE, PAS DE STAND<span>●</span>1 000 JEUNES VOUS ATTENDENT<span>●</span>100 ENTREPRISES SEULEMENT<span>●</span>OFFRES AVANT LE 18 DÉCEMBRE<span>●</span>PAS D'OFFRE, PAS DE STAND<span>●</span>1 000 JEUNES VOUS ATTENDENT<span>●</span>100 ENTREPRISES SEULEMENT<span>●</span></p></div>
+  <div class="wrap">
+    <p class="kick">ENTREPRISES · DERNIER APPEL</p>
+    <h2>PUBLIEZ VOS OFFRES<br>AVANT LE <em>18 DÉCEMBRE</em></h2>
+    <p class="sub">Emploi, stage, mission ou commande : <b>sans offre publiée, pas de stand et pas de Job Dating.</b> 1 000 rendez-vous de recrutement, 100 entreprises seulement.</p>
+    <div class="reste" id="reste" aria-live="polite">
+      <div><b id="r-j">–</b><small>jours</small></div>
+      <div><b id="r-h">–</b><small>heures</small></div>
+      <div><b id="r-m">–</b><small>minutes</small></div>
+    </div>
+    <a class="btn" data-wa="Bonjour, notre entreprise souhaite publier une offre pour le Job Dating du Youth Creative Forum 2027.
+
+Entreprise :
+Type d'offre (emploi, stage, mission, commande) :
+Nombre de postes :
+Contact :" href="#contact">Publier mon offre maintenant →</a>
+    <p class="fine" id="urg-fine">Clôture le vendredi 18 décembre 2026 à minuit · 085 435 4261</p>
   </div>
 </section>
 
@@ -683,6 +731,23 @@ var DATE_FORUM = new Date('2027-01-09T08:30:00+02:00');
     c.textContent = Math.floor(d / 864e5) + ' J · ' + p(Math.floor(d / 36e5) % 24) + ' H · ' + p(Math.floor(d / 6e4) % 60) + ' MIN';
   }
   tick(); setInterval(tick, 30000);
+  // Compte à rebours des offres (18 déc. 2026, minuit)
+  var FIN_OFFRES = new Date('2026-12-19T00:00:00+02:00');
+  function offres() {
+    var d = FIN_OFFRES - new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    if (d <= 0) {
+      document.getElementById('offres').classList.add('fini');
+      document.getElementById('urg-fine').textContent = 'Publication close. Contactez-nous pour les dernières places : 085 435 4261';
+      document.querySelector('.bar span').textContent = 'Entreprises : dernières places, contactez-nous →';
+      return;
+    }
+    var j = Math.floor(d / 864e5);
+    document.getElementById('r-j').textContent = j;
+    document.getElementById('r-h').textContent = p(Math.floor(d / 36e5) % 24);
+    document.getElementById('r-m').textContent = p(Math.floor(d / 6e4) % 60);
+    document.getElementById('bar-j').textContent = j < 1 ? "moins d'un" : j;
+  }
+  offres(); setInterval(offres, 30000);
   // Animations au défilement
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cibles = document.querySelectorAll('.sec h2, .sec .head .mono, .sec .small, .card, .vmp article, .steps li, .opps span, .talks li, .pass, .call, .partners div, .why ol li, .quote, .impact div, .cal li, details, .cols div, .formbox, .sites div, .stats div');
