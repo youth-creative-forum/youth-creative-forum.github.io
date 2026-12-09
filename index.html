@@ -73,6 +73,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .urg .reste small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 .urg .btn{background:#fff;border-color:#fff;color:#d4202c;font-weight:700;min-height:66px;padding:0 36px;font-size:18px}
 .urg .btn:hover{background:#0b0d30;border-color:#0b0d30;color:#fff}
+.urg .qui{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px;margin:0 auto 32px;text-align:left}
+.urg .qui div{border:2px solid #fff;padding:18px 20px;background:rgba(0,0,0,.14)}
+.urg .qui b{display:block;font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.02em;margin-bottom:6px}
+.urg .qui span{font-size:16px;line-height:1.45}
+.urg .duo{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.urg .btn.alt{background:#0b0d30;border-color:#0b0d30;color:#fff}
+.urg .btn.alt:hover{background:#fff;color:#d4202c;border-color:#fff}
 .urg .fine{margin:18px 0 0;font-size:14px;color:rgba(255,255,255,.88)}
 .urg.fini .reste,.urg.fini .tick{display:none}
 
@@ -254,7 +261,8 @@ footer .bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wra
   .bar b{display:none}
   .bar span{font-size:14px}
   .urg .reste div{min-width:76px}
-  .urg .btn{width:100%}
+  .urg .btn{width:100%;font-size:16px;padding:0 16px}
+  .urg .qui{grid-template-columns:1fr}
   .formbox{padding:24px 20px}
 }
 
@@ -347,7 +355,7 @@ html,body{overflow-x:clip}
 <a class="bar" href="#offres">
   <div class="wrap">
     <b>RENDEZ-VOUS LE 9 JANVIER 2027.</b>
-    <span>Entreprises : publiez vos offres avant le 18 décembre, <u>il reste <span id="bar-j">quelques</span> jours</u> →</span>
+    <span>Entreprises, partenaires, sponsors : avant le 15 décembre, <u>il reste <span id="bar-j">quelques</span> jours</u> →</span>
   </div>
 </a>
 
@@ -403,23 +411,31 @@ html,body{overflow-x:clip}
 
 <!-- BANDEROLE URGENCE : OFFRES DES ENTREPRISES -->
 <section class="urg" id="offres">
-  <div class="tick" aria-hidden="true"><p>OFFRES AVANT LE 18 DÉCEMBRE<span>●</span>PAS D'OFFRE, PAS DE STAND<span>●</span>1 000 JEUNES VOUS ATTENDENT<span>●</span>100 ENTREPRISES SEULEMENT<span>●</span>OFFRES AVANT LE 18 DÉCEMBRE<span>●</span>PAS D'OFFRE, PAS DE STAND<span>●</span>1 000 JEUNES VOUS ATTENDENT<span>●</span>100 ENTREPRISES SEULEMENT<span>●</span></p></div>
+  <div class="tick" aria-hidden="true"><p>OFFRES DES ENTREPRISES AVANT LE 15 DÉCEMBRE<span>●</span>PARTENAIRES ET SPONSORS : DERNIER APPEL<span>●</span>PAS D'OFFRE, PAS DE STAND<span>●</span>2 500 JEUNES VOUS ATTENDENT<span>●</span>OFFRES DES ENTREPRISES AVANT LE 15 DÉCEMBRE<span>●</span>PARTENAIRES ET SPONSORS : DERNIER APPEL<span>●</span>PAS D'OFFRE, PAS DE STAND<span>●</span>2 500 JEUNES VOUS ATTENDENT<span>●</span></p></div>
   <div class="wrap">
-    <p class="kick">ENTREPRISES · DERNIER APPEL</p>
-    <h2>PUBLIEZ VOS OFFRES<br>AVANT LE <em>18 DÉCEMBRE</em></h2>
-    <p class="sub">Emploi, stage, mission ou commande : <b>sans offre publiée, pas de stand et pas de Job Dating.</b> 1 000 rendez-vous de recrutement, 100 entreprises seulement.</p>
+    <p class="kick">ENTREPRISES · PARTENAIRES · SPONSORS</p>
+    <h2>DERNIER APPEL<br>AVANT LE <em>15 DÉCEMBRE</em></h2>
+    <div class="qui">
+      <div><b>ENTREPRISES</b><span>Publiez vos offres : emploi, stage, mission, commande. Pas d'offre, pas de stand. 100 places seulement.</span></div>
+      <div><b>PARTENAIRES ET SPONSORS</b><span>Associez votre nom à 2 500 jeunes, 250 exposants et 1 000 rendez-vous de recrutement.</span></div>
+    </div>
     <div class="reste" id="reste" aria-live="polite">
       <div><b id="r-j">–</b><small>jours</small></div>
       <div><b id="r-h">–</b><small>heures</small></div>
       <div><b id="r-m">–</b><small>minutes</small></div>
     </div>
-    <a class="btn" data-wa="Bonjour, notre entreprise souhaite publier une offre pour le Job Dating du Youth Creative Forum 2027.
+    <div class="duo"><a class="btn" data-wa="Bonjour, notre entreprise souhaite publier une offre pour le Job Dating du Youth Creative Forum 2027.
 
 Entreprise :
 Type d'offre (emploi, stage, mission, commande) :
 Nombre de postes :
-Contact :" href="#contact">Publier mon offre maintenant →</a>
-    <p class="fine" id="urg-fine">Clôture le vendredi 18 décembre 2026 à minuit · 085 435 4261</p>
+Contact :" href="#contact">Publier une offre →</a>
+    <a class="btn alt" data-wa="Bonjour, notre structure souhaite devenir partenaire ou sponsor du Youth Creative Forum 2027.
+
+Structure :
+Type (sponsor, média, institution, en nature) :
+Contact :">Devenir partenaire ou sponsor →</a></div>
+    <p class="fine" id="urg-fine">Clôture le mardi 15 décembre 2026 à minuit · 085 435 4261</p>
   </div>
 </section>
 
@@ -517,7 +533,7 @@ Contact :" href="#contact">Publier mon offre maintenant →</a>
       <p class="small">Des rendez-vous de 10 minutes, toutes les 15 minutes, aux tables numérotées. Ouvert à toutes les filières, avec ou sans diplôme.</p>
     </div>
     <ol class="steps">
-      <li><time>Avant le 18 déc.</time><b>Les offres</b><span>Les entreprises publient leurs offres sur le Mur des Opportunités</span></li>
+      <li><time>Avant le 15 déc.</time><b>Les offres</b><span>Les entreprises publient leurs offres sur le Mur des Opportunités</span></li>
       <li><time>Déc. – janv.</time><b>Le Passeport</b><span>Les jeunes prennent leur Passeport Créatif et choisissent leurs offres</span></li>
       <li><time>4 – 8 janv.</time><b>La préparation</b><span>CV, portfolio, présentation de 2 minutes, simulation d'entretien</span></li>
       <li><time>9 janv.</time><b>Le rendez-vous</b><span>10 minutes face au recruteur, qui note la suite donnée</span></li>
@@ -552,7 +568,7 @@ Contact :" href="#contact">Publier mon offre maintenant →</a>
       <article class="pass">
         <p class="mono red">Entreprises</p>
         <h3>PAS D'OFFRE, PAS DE STAND</h3>
-        <p class="serif">Avant le 18 décembre</p>
+        <p class="serif">Avant le 15 décembre</p>
         <ul>
           <li>Publiez une offre réelle : emploi, stage, mission, commande</li>
           <li>Votre stand peut être gratuit ou à tarif réduit en échange</li>
@@ -615,7 +631,7 @@ Contact :" href="#contact">Publier mon offre maintenant →</a>
       </div>
     </div>
     <ol class="cal">
-      <li><time>18 déc. 2026</time><b>Offres des entreprises</b><span>Date limite de publication</span></li>
+      <li><time>15 déc. 2026</time><b>Entreprises, partenaires, sponsors</b><span>Date limite : offres et partenariats</span></li>
       <li><time>21 – 30 déc.</time><b>Tournée de mobilisation</b><span>Dans 25 églises</span></li>
       <li><time>2 janv. 2027</time><b>Session d'information</b><span>Ouverte à tous</span></li>
       <li><time>8 janv.</time><b>Soirée des partenaires</b><span>La veille du Forum</span></li>
@@ -644,7 +660,7 @@ Contact :" href="#contact">Publier mon offre maintenant →</a>
 
       <p class="faq-theme">Entreprises et partenaires</p>
       <details><summary>Pourquoi participer ?</summary><p>Rencontrer en une journée des centaines de jeunes déjà formés, recruter, passer commande à des créateurs locaux et montrer votre engagement envers la jeunesse du Katanga.</p></details>
-      <details><summary>Que veut dire « pas d'offre, pas de stand » ?</summary><p>Les entreprises du Job Dating publient au moins une offre réelle (emploi, stage, alternance, immersion, mission ou commande) avant le 18 décembre 2026. En échange, leur stand peut être gratuit ou à tarif réduit.</p></details>
+      <details><summary>Que veut dire « pas d'offre, pas de stand » ?</summary><p>Les entreprises du Job Dating publient au moins une offre réelle (emploi, stage, alternance, immersion, mission ou commande) avant le 15 décembre 2026. En échange, leur stand peut être gratuit ou à tarif réduit.</p></details>
       <details><summary>Comment exposer ou devenir partenaire ?</summary><p>Remplissez le formulaire de contact : nous vous envoyons le dossier avec les formules de stand, de sponsoring et de partenariat (média, institutionnel ou en nature).</p></details>
       <details><summary>Peut-on contribuer en nature ?</summary><p>Oui : tentes, chaises, transport, connexion, eau, impression, sécurité, sonorisation ou couverture média. Chaque apport est valorisé dans la communication du Forum.</p></details>
 
@@ -731,14 +747,14 @@ var DATE_FORUM = new Date('2027-01-09T08:30:00+02:00');
     c.textContent = Math.floor(d / 864e5) + ' J · ' + p(Math.floor(d / 36e5) % 24) + ' H · ' + p(Math.floor(d / 6e4) % 60) + ' MIN';
   }
   tick(); setInterval(tick, 30000);
-  // Compte à rebours des offres (18 déc. 2026, minuit)
-  var FIN_OFFRES = new Date('2026-12-19T00:00:00+02:00');
+  // Compte à rebours entreprises, partenaires, sponsors (15 déc. 2026, minuit)
+  var FIN_OFFRES = new Date('2026-12-16T00:00:00+02:00');
   function offres() {
     var d = FIN_OFFRES - new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
     if (d <= 0) {
       document.getElementById('offres').classList.add('fini');
-      document.getElementById('urg-fine').textContent = 'Publication close. Contactez-nous pour les dernières places : 085 435 4261';
-      document.querySelector('.bar span').textContent = 'Entreprises : dernières places, contactez-nous →';
+      document.getElementById('urg-fine').textContent = 'Inscriptions closes. Contactez-nous pour les dernières places : 085 435 4261';
+      document.querySelector('.bar span').textContent = 'Entreprises, partenaires, sponsors : dernières places, contactez-nous →';
       return;
     }
     var j = Math.floor(d / 864e5);
